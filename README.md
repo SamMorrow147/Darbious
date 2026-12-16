@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Darbious Apothecary
 
-## Getting Started
+A brand site for Darbious. Products are presented as sold out. There is no cart, checkout, or account system.
 
-First, run the development server:
+## Develop
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Production
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Set `NEXT_PUBLIC_SITE_URL` to the live domain before deploying so canonical URLs, the sitemap, and Open Graph links resolve correctly. The app is ready to deploy on Vercel.
 
-## Learn More
+Product copy, availability, pricing, and inventory live in `lib/products.ts`. Add photographs to a product’s `images` array to replace the illustrated plates. Set `purchasable`, `price`, and `inventory` when the shop is ready to sell.
 
-To learn more about Next.js, take a look at the following resources:
+## The paper garden
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Every illustration is cut paper drawn in code, with no image files.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `components/paper/plants.tsx`: the flowers (tulip, daisy, fern, poppy, foxglove, sprout). Each piece is placed in a 500 × 1000 box and says when it arrives as its plant grows from 0 to 1.
+- `components/garden-scroll.tsx`: the home page garden. `beds` sets where each plant stands and over which part of the scroll it grows. `chapters` holds the text cards.
+- `components/paper-meadow.tsx`: hills and plants that grow on load, used on the About, Store and 404 pages.
+- `components/product-plate.tsx`: the layered product still lifes.
+- `components/paper/ink.ts`: the paper colours.

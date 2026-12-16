@@ -1,26 +1,440 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-forest: #233c2d;
+  --color-forest-deep: #1a2e22;
+  --color-botanical: #52664a;
+  --color-moss: #6f8160;
+  --color-sage: #abb69a;
+  --color-canvas: #f3efe5;
+  --color-paper: #fbf8f1;
+  --color-cream: #e6dcc6;
+  --color-pink: #f5a9c8;
+  /* A slightly deeper baby pink, only where light pink type needs to sit on paper. */
+  --color-pink-deep: #e68bb1;
+  --color-blush: #fcdde9;
+  --color-ink: #191b17;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: auto;
+  scrollbar-color: #52664a #f3efe5;
+}
+
+@media (max-width: 767px) {
+  /* clip, not hidden: hidden would make html a scroll container and break the sticky garden. */
+  html {
+    overflow-x: clip;
+  }
+
+  .eyebrow {
+    letter-spacing: 0.16em;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #f3efe5;
+  color: #191b17;
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #f5a9c8;
+  color: #191b17;
+}
+
+:focus-visible {
+  outline: 2px solid #e68bb1;
+  outline-offset: 4px;
+}
+
+h1,
+h2,
+.display {
+  text-wrap: balance;
+}
+
+.font-display {
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 1;
+}
+
+.eyebrow {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+/* ---------- paper ---------- */
+
+/* Paper fibres over everything. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: url("/grain.svg");
+  background-size: 180px 180px;
+}
+
+/* A sheet lifted off the page. Put it on a wrapper so the shadow follows any cut shape inside. */
+.paper-shadow {
+  filter: drop-shadow(0 1px 1px rgb(20 32 26 / 0.18)) drop-shadow(0 10px 14px rgb(20 32 26 / 0.18));
+}
+
+.paper-shadow-sm {
+  filter: drop-shadow(0 1px 1px rgb(20 32 26 / 0.22)) drop-shadow(0 4px 5px rgb(20 32 26 / 0.18));
+}
+
+/* Animated pieces: one cheap shadow each. */
+.paper-piece {
+  filter: drop-shadow(0 3px 2.5px rgb(20 32 26 / 0.3));
+}
+
+.paper-deep {
+  filter: drop-shadow(0 6px 6px rgb(20 32 26 / 0.3));
+}
+
+/* Apothecary label: corners cut away in quarter circles. */
+.notched,
+.notched-sm {
+  --r: 18px;
+  mask:
+    radial-gradient(circle var(--r) at 0 0, #0000 98%, #000) top left / 51% 51% no-repeat,
+    radial-gradient(circle var(--r) at 100% 0, #0000 98%, #000) top right / 51% 51% no-repeat,
+    radial-gradient(circle var(--r) at 0 100%, #0000 98%, #000) bottom left / 51% 51% no-repeat,
+    radial-gradient(circle var(--r) at 100% 100%, #0000 98%, #000) bottom right / 51% 51% no-repeat;
+}
+
+.notched-sm {
+  --r: 8px;
+}
+
+/* A strip of translucent tape with torn ends. */
+.tape {
+  background: rgb(245 169 200 / 0.8);
+  clip-path: polygon(
+    0 8%, 4% 0, 8% 10%, 12% 0, 88% 0, 92% 10%, 96% 0, 100% 8%,
+    100% 92%, 96% 100%, 92% 90%, 88% 100%, 12% 100%, 8% 90%, 4% 100%, 0 92%
+  );
+  mix-blend-mode: multiply;
+}
+
+.tape-sage {
+  background: rgb(171 182 154 / 0.75);
+}
+
+/* Ticket edge: scalloped on both ends. */
+.ticket {
+  --s: 6px;
+  mask:
+    radial-gradient(circle var(--s) at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--s) at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+}
+
+/* Product still lifes: layers drift apart when the card is hovered. */
+.plate-layer {
+  transition: translate 0.7s var(--ease-soft);
+}
+
+.group:hover .plate-layer,
+.group:focus-visible .plate-layer {
+  translate: 0 calc(var(--d) * -5px);
+}
+
+/* ---------- garden ---------- */
+
+.plant-bed {
+  left: var(--xm);
+  bottom: var(--bm);
+  height: var(--hm);
+  transform: translateX(-50%);
+}
+
+.plant-flip {
+  transform: translateX(-50%) scaleX(-1);
+}
+
+@media (min-width: 768px) {
+  .plant-bed {
+    left: var(--x);
+    bottom: var(--b);
+    height: var(--h);
+  }
+}
+
+.butterfly-wings {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flap 0.32s ease-in-out infinite alternate;
+}
+
+@keyframes flap {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0.22);
+  }
+}
+
+.cloud-drift {
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+.cloud-drift-slow {
+  animation: drift 19s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes drift {
+  from {
+    translate: -18px 0;
+  }
+  to {
+    translate: 18px 0;
+  }
+}
+
+.seed-bob {
+  animation: bob 1.6s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    translate: 0 -3px;
+  }
+  50% {
+    translate: 0 4px;
+  }
+}
+
+/* Load-in: layers slide up from below like a pop-up book opening. */
+.hill-rise {
+  animation: hill-rise 1.2s var(--ease-soft) both;
+}
+
+@keyframes hill-rise {
+  from {
+    translate: 0 60%;
+  }
+}
+
+.leaf-in-left {
+  animation: leaf-in-left 1.3s var(--ease-soft) 0.35s both;
+  transform-origin: bottom left;
+}
+
+.leaf-in-right {
+  animation: leaf-in-right 1.3s var(--ease-soft) 0.45s both;
+  transform-origin: bottom right;
+}
+
+@keyframes leaf-in-left {
+  from {
+    rotate: -40deg;
+    translate: -30% 20%;
+  }
+}
+
+@keyframes leaf-in-right {
+  from {
+    rotate: 40deg;
+    translate: 30% 20%;
+  }
+}
+
+.hero-in {
+  animation: hero-in 1s var(--ease-soft) both;
+}
+
+/* ---------- sketched botanicals ---------- */
+
+.sketch {
+  /* set --sketch-ink on a parent to draw in another color, e.g. cream on the forest sections */
+  color: var(--sketch-ink, #233c2d);
+}
+
+.sketch-ink {
+  stroke-width: var(--ink, 2);
+}
+
+.sketch-fine {
+  stroke-width: var(--fine, 1.2);
+}
+
+.sketch-pencil {
+  stroke: #869a70;
+  stroke-width: var(--pencil, 1);
+}
+
+/* Scenery lines that draw themselves on load. */
+.ink-trace {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.01;
+  animation: wordmark-trace var(--draw-time, 1s) cubic-bezier(0.55, 0.1, 0.35, 1) var(--draw-delay, 0s) forwards;
+}
+
+.wash-in {
+  opacity: 0;
+  animation: wash-in 1.2s ease-out var(--draw-delay, 0s) forwards;
+}
+
+@keyframes wash-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- wordmark ---------- */
+
+/* Each piece is traced as an outline (pathLength = 1), then flooded with ink. */
+.wordmark-draw path {
+  fill: currentColor;
+  fill-opacity: 0;
+  stroke: currentColor;
+  stroke-width: 0.55;
+  stroke-linejoin: round;
+  /* butt caps: round ones leave a dot where each untraced piece starts */
+  stroke-linecap: butt;
+  /* a gap longer than the piece, so nothing shows before the trace begins */
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.01;
+  animation:
+    wordmark-trace var(--draw-time) cubic-bezier(0.55, 0.1, 0.35, 1) var(--draw-delay) forwards,
+    wordmark-fill 0.6s ease-out calc(var(--draw-delay) + var(--draw-time) * 0.75) forwards;
+}
+
+@keyframes wordmark-trace {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes wordmark-fill {
+  to {
+    fill-opacity: 1;
+    stroke-opacity: 0;
+  }
+}
+
+/* On the home page the big wordmark flies up into this spot, so the header copy waits for it. */
+html[data-logo="hero"] [data-header-logo] {
+  opacity: 0;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+    rotate: 2deg;
+  }
+}
+
+.sold-out-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.1rem 0.5rem;
+  background: #f5a9c8;
+  color: #191b17;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------- ribbons ---------- */
+
+.marquee-track {
+  animation: marquee 48s linear infinite;
+}
+
+.marquee-track-reverse {
+  animation: marquee 56s linear infinite reverse;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- intro ---------- */
+
+.intro-screen {
+  display: none;
+}
+
+html[data-intro="play"] .intro-screen {
+  display: block;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(36px) rotate(1.5deg);
+  }
+  to {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .rise {
+    animation: rise 1s var(--ease-soft) both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-trace,
+  .wash-in {
+    animation: none !important;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  .wordmark-draw path {
+    animation: none !important;
+    fill-opacity: 1;
+    stroke-opacity: 0;
+  }
+
+  .marquee-track,
+  .marquee-track-reverse,
+  .rise,
+  .motion-lift,
+  .hill-rise,
+  .leaf-in-left,
+  .leaf-in-right,
+  .hero-in,
+  .cloud-drift,
+  .cloud-drift-slow,
+  .seed-bob,
+  .butterfly-wings {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .marquee-duplicate {
+    display: none;
+  }
 }
